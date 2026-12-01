@@ -31,29 +31,23 @@ fetch() {
 
 feed="$work/latest.json"
 fetch "$origin/latest.json" "$feed"
-version="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$feed" | sed -n '1p')"
-printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$' || {
-  printf '%s\n' 'Сайт вернул некорректный номер версии.' >&2
-  exit 1
-}
-
 system="$(uname -s)"
 machine="$(uname -m)"
 case "$system:$machine" in
   Darwin:arm64)
     kind='mac'
-    file="OutTalk-$version-arm64.dmg"
+    suffix='-arm64\.dmg'
     ;;
   Linux:x86_64|Linux:amd64)
     if [ "$mode" = 'appimage' ]; then
       kind='appimage'
-      file="OutTalk-$version-x64.AppImage"
+      suffix='-x64\.AppImage'
     elif command -v dpkg >/dev/null 2>&1 && command -v apt >/dev/null 2>&1; then
       kind='deb'
-      file="OutTalk-$version-x64.deb"
+      suffix='-x64\.deb'
     else
       kind='appimage'
-      file="OutTalk-$version-x64.AppImage"
+      suffix='-x64\.AppImage'
     fi
     ;;
   Darwin:*)
@@ -70,6 +64,19 @@ case "$system:$machine" in
     ;;
 esac
 
+# В фиде может лежать свежий выпуск другой платформы. Берём версию из адреса своего формата.
+version="$(tr '"' '\n' < "$feed" | sed -n "s|^https://outtalk\\.ru/releases/OutTalk-\\([0-9][0-9]*\\.[0-9][0-9]*\\.[0-9][0-9]*\\)$suffix$|\\1|p" | sort -u)"
+case "$version" in
+  ''|*[!0-9.]*)
+    printf '%s\n' 'Сайт не вернул один адрес установщика для этой платформы.' >&2
+    exit 1
+    ;;
+esac
+case "$kind" in
+  mac) file="OutTalk-$version-arm64.dmg" ;;
+  deb) file="OutTalk-$version-x64.deb" ;;
+  appimage) file="OutTalk-$version-x64.AppImage" ;;
+esac
 uri="$origin/releases/$file"
 signature="$work/$file.sig"
 package="$work/$file"

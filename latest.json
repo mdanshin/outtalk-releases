@@ -1,7 +1,6 @@
 {
-  "version": "0.1.32",
+  "version": "0.1.31",
   "date": "2026-11-21T00:00:00Z",
-  "notes": "Релиз v0.1.32",
   "url": "https://outtalk.ru/releases/OutTalk-0.1.31-arm64.dmg",
   "downloads": {
     "win": {
@@ -21,11 +20,12 @@
       "size": 134433373
     }
   },
+  "releaseVersion": "0.1.32",
   "signature": {
     "format": "outtalk-feed-signature",
     "v": 1,
     "kid": "u1",
-    "issuedAt": "2026-11-30T11:23:50.620Z",
-    "sig": "DirFINVTaPxDnBZUYIK4cGHFZk398ya2HTtnMNbVNBM8abWW1P3iqDyrpwRncfl3IsKC8nhtNiekIGAhZ8PYBA"
+    "issuedAt": "2026-12-01T13:49:25.070Z",
+    "sig": "Ag8DLIAKsknF6sFKajsYalaCohuwsKP7xIp3MvJXBbYBQp2X0yVspJm4cvu-2VOEEjGnZ9s7yFmpdqNa6u-KAQ"
   }
 }

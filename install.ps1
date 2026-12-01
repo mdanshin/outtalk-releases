@@ -27,16 +27,14 @@ try {
   New-Item -ItemType Directory -Path $work | Out-Null
   Get-OutTalkFile "$origin/latest.json" $feedPath
   $feed = Get-Content -Raw -LiteralPath $feedPath | ConvertFrom-Json
-  $version = [string]$feed.version
-  if ($version -notmatch '^\d+\.\d+\.\d+(?:-beta\.\d+)?$') {
-    throw 'Сайт вернул некорректный номер версии.'
-  }
-
-  $file = "OutTalk-Setup-$version.exe"
-  $uri = "$origin/releases/$file"
-  if ([string]$feed.downloads.win.url -ne $uri) {
+  $uri = [string]$feed.downloads.win.url
+  $releaseOrigin = [regex]::Escape("$origin/releases/")
+  $installer = [regex]::Match($uri, '^' + $releaseOrigin + 'OutTalk-Setup-(\d+\.\d+\.\d+)\.exe\z')
+  if (!$installer.Success) {
     throw 'Сайт вернул неожиданный адрес установщика Windows.'
   }
+  $version = $installer.Groups[1].Value
+  $file = "OutTalk-Setup-$version.exe"
 
   $installerPath = Join-Path $work $file
   Write-Host "Скачиваю OutTalk $version..."

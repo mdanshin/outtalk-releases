@@ -367,7 +367,8 @@ function paintDownloads(feed) {
   const here = d[os] || {}
 
   $('os-icon').innerHTML = ICON[os] // our constants, never feed data
-  $('download').href = safeUrl(here.url)
+  const downloadUrl = safeUrl(here.url)
+  $('download').href = downloadUrl
   $('download-label').textContent = LABEL[os] + mb(here.size)
 
   const alt = $('other-os')
@@ -393,9 +394,8 @@ function paintDownloads(feed) {
   }
   if (linux) $('platforms').textContent = 'Windows 10/11 · macOS 12+ на Apple Silicon · Linux x64'
 
-  if (feed && /^[\w.+-]{1,24}$/.test(String(feed.version ?? ''))) {
-    $('version').textContent = String(feed.version)
-  }
+  const version = /\/OutTalk-(?:Setup-)?(\d+\.\d+\.\d+)(?=[-.])/.exec(downloadUrl)?.[1]
+  $('version').textContent = version ?? '—'
   if (feed && feed.date) {
     const dt = new Date(feed.date)
     if (!isNaN(dt)) {
