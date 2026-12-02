@@ -1,15 +1,16 @@
 {
-  "version": "0.1.31",
-  "date": "2026-11-21T00:00:00Z",
-  "url": "https://outtalk.ru/releases/OutTalk-0.1.31-arm64.dmg",
+  "version": "0.1.33",
+  "date": "2026-12-01T00:00:00Z",
+  "notes": "Релиз v0.1.33",
+  "url": "https://outtalk.ru/releases/OutTalk-0.1.33-arm64.dmg",
   "downloads": {
     "win": {
       "url": "https://outtalk.ru/releases/OutTalk-Setup-0.1.32.exe",
       "size": 109778062
     },
     "mac": {
-      "url": "https://outtalk.ru/releases/OutTalk-0.1.31-arm64.dmg",
-      "size": 124849661
+      "url": "https://outtalk.ru/releases/OutTalk-0.1.33-arm64.dmg",
+      "size": 126194736
     },
     "linux": {
       "url": "https://outtalk.ru/releases/OutTalk-0.1.31-x64.deb",
@@ -20,12 +21,11 @@
       "size": 134433373
     }
   },
-  "releaseVersion": "0.1.32",
   "signature": {
     "format": "outtalk-feed-signature",
     "v": 1,
     "kid": "u1",
-    "issuedAt": "2026-12-01T13:49:25.070Z",
-    "sig": "Ag8DLIAKsknF6sFKajsYalaCohuwsKP7xIp3MvJXBbYBQp2X0yVspJm4cvu-2VOEEjGnZ9s7yFmpdqNa6u-KAQ"
+    "issuedAt": "2026-12-02T07:19:04.493Z",
+    "sig": "oGWv44vFSKbFSfpVNjjbrqTkTGyiFLDiDZR7wGIundiVH0KPhw_Cjkn_go9izCbMuOGUy8YhM1FeCqVKMbzbBw"
   }
 }
