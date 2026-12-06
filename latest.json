@@ -5,8 +5,8 @@
   "url": "https://outtalk.ru/releases/OutTalk-0.1.33-arm64.dmg",
   "downloads": {
     "win": {
-      "url": "https://outtalk.ru/releases/OutTalk-Setup-0.1.32.exe",
-      "size": 109778062
+      "url": "https://outtalk.ru/releases/OutTalk-Setup-0.1.34.exe",
+      "size": 109777803
     },
     "mac": {
       "url": "https://outtalk.ru/releases/OutTalk-0.1.33-arm64.dmg",
@@ -21,11 +21,12 @@
       "size": 134433373
     }
   },
+  "releaseVersion": "0.1.34",
   "signature": {
     "format": "outtalk-feed-signature",
     "v": 1,
     "kid": "u1",
-    "issuedAt": "2026-12-02T07:19:04.493Z",
-    "sig": "oGWv44vFSKbFSfpVNjjbrqTkTGyiFLDiDZR7wGIundiVH0KPhw_Cjkn_go9izCbMuOGUy8YhM1FeCqVKMbzbBw"
+    "issuedAt": "2026-12-06T07:25:23.568Z",
+    "sig": "1e1Ds7P9uNVQ9HYAkfcfvBbDFgLl5RN_aT1TcjXnstrBXUxnRP6XPEw01F7GwrIknbFTFLn_xwUHUzVXDKy0Cw"
   }
 }
